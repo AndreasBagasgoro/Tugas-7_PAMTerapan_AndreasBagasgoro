@@ -1,63 +1,51 @@
 package com.filkom.mycv2.screen
 
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Button
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
+import androidx.compose.foundation.layout.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.navigation.NavController
 
 @Composable
-fun Login(onLogin: () -> Unit, onDaftar:()-> Unit)
-{
-    Column (
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(30.dp)
-    ) {
-        Text(text = "LOGIN")
-        OutlinedTextField(
-            value = "email",
-            onValueChange = {},
-            label = { Text("email") },
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(vertical = 10.dp)
-        )
-        OutlinedTextField(
-            value = "passwd",
-            onValueChange = { },
-            label = { Text("password") },
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(vertical = 10.dp)
-        )
+fun LoginScreen(navController: NavController) {
+    var nim by remember { mutableStateOf("") }
+    var nama by remember { mutableStateOf("") }
 
-        Button (
-            modifier = Modifier
-                .align(Alignment.CenterHorizontally)
-                .padding(vertical = 10.dp),
-            onClick = {onLogin})
-        {
-            Text("LOGIN")
-        }
+    Column(modifier = Modifier.padding(16.dp)) {
+        Text(text = "Login", style = MaterialTheme.typography.headlineMedium)
+        Spacer(modifier = Modifier.height(16.dp))
+        OutlinedTextField(
+            value = nim,
+            onValueChange = { nim = it },
+            label = { Text("NIM") },
+            modifier = Modifier.fillMaxWidth()
+        )
+        Spacer(modifier = Modifier.height(8.dp))
+        OutlinedTextField(
+            value = nama,
+            onValueChange = { nama = it },
+            label = { Text("Nama") },
+            modifier = Modifier.fillMaxWidth()
+        )
+        Spacer(modifier = Modifier.height(16.dp))
         Button(
-            modifier = Modifier.align(Alignment.CenterHorizontally),
-            onClick = {onDaftar})
-        {
-            Text("DAFTAR")
+            onClick = {
+                navController.navigate("detail/$nim/$nama")
+            },
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Text("Login")
+        }
+        Spacer(modifier = Modifier.height(8.dp))
+        Button(
+            onClick = {
+                navController.navigate("register")
+            },
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Text("Daftar")
         }
     }
 }
 
-@Preview
-@Composable
-fun loginPreview() {
-    Login({},{})
-}

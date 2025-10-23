@@ -1,3 +1,4 @@
+// File: app/src/main/java/com/filkom/mycv2/MainActivity.kt
 package com.filkom.mycv2
 
 import android.os.Bundle
@@ -14,6 +15,9 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.filkom.mycv2.ui.theme.MyCV2Theme
+import com.filkom.mycv2.screen.LoginScreen
+import com.filkom.mycv2.screen.DaftarScreen
+import com.filkom.mycv2.screen.DetailScreen
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -32,7 +36,7 @@ class MainActivity : ComponentActivity() {
                             LoginScreen(navController)
                         }
                         composable("register") {
-                            RegisterScreen(navController)
+                            DaftarScreen(navController)
                         }
                         composable("detail/{nim}/{nama}") { backStackEntry ->
                             val nim = backStackEntry.arguments?.getString("nim")
